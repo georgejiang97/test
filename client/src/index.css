@@ -1,0 +1,354 @@
+/* =============================================================
+   VCT ABILITY SCOUT — TACTICAL OPERATIONS CENTER THEME
+   Design Philosophy: Military intelligence aesthetic
+   - Near-black charcoal base (#0D0F12)
+   - VCT Red accent (#FF4655)
+   - Rajdhani + IBM Plex Sans + IBM Plex Mono typography
+   - Three-column split-pane layout
+   - Scan-line texture on dark surfaces
+   ============================================================= */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Tactical Operations Center palette */
+  --background: oklch(0.09 0.008 264);          /* #0D0F12 near-black charcoal */
+  --foreground: oklch(0.92 0.005 220);           /* #E8ECF0 cool white */
+  --card: oklch(0.12 0.008 264);                 /* #151820 dark slate */
+  --card-foreground: oklch(0.92 0.005 220);
+  --popover: oklch(0.12 0.008 264);
+  --popover-foreground: oklch(0.92 0.005 220);
+
+  /* VCT Red primary */
+  --primary: oklch(0.55 0.22 22);               /* #FF4655 VCT Red */
+  --primary-foreground: oklch(0.98 0 0);
+
+  --secondary: oklch(0.18 0.008 264);            /* slightly lighter surface */
+  --secondary-foreground: oklch(0.75 0.01 220);
+
+  --muted: oklch(0.16 0.008 264);
+  --muted-foreground: oklch(0.52 0.015 264);    /* #6B7280 muted gray */
+
+  --accent: oklch(0.22 0.008 264);
+  --accent-foreground: oklch(0.92 0.005 220);
+
+  --destructive: oklch(0.55 0.22 22);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.55 0.22 22);
+
+  /* Charts */
+  --chart-1: oklch(0.55 0.22 22);               /* VCT Red */
+  --chart-2: oklch(0.75 0.18 55);               /* Amber */
+  --chart-3: oklch(0.55 0.18 240);              /* Blue */
+  --chart-4: oklch(0.55 0.18 160);              /* Green */
+  --chart-5: oklch(0.65 0.15 300);              /* Purple */
+
+  /* Sidebar */
+  --sidebar: oklch(0.11 0.008 264);
+  --sidebar-foreground: oklch(0.92 0.005 220);
+  --sidebar-primary: oklch(0.55 0.22 22);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.18 0.008 264);
+  --sidebar-accent-foreground: oklch(0.92 0.005 220);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.55 0.22 22);
+
+  /* Custom tactical colors */
+  --vct-red: #FF4655;
+  --vct-amber: #F59E0B;
+  --vct-blue: #3B82F6;
+  --vct-green: #10B981;
+  --vct-surface: #151820;
+  --vct-surface-2: #1A1D27;
+  --vct-border: rgba(255, 255, 255, 0.08);
+  --vct-scanline: rgba(0, 0, 0, 0.15);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 70, 85, 0.3);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 70, 85, 0.6);
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1600px;
+    }
+  }
+
+  /* Scan-line texture overlay */
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Tactical grid background */
+  .tactical-grid {
+    background-image:
+      linear-gradient(rgba(255, 70, 85, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 70, 85, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Glowing red border */
+  .glow-border {
+    border: 1px solid rgba(255, 70, 85, 0.4);
+    box-shadow: 0 0 12px rgba(255, 70, 85, 0.1), inset 0 0 12px rgba(255, 70, 85, 0.05);
+  }
+
+  /* Clip card hover */
+  .clip-card {
+    transition: all 0.15s ease;
+    border: 1px solid var(--vct-border);
+  }
+  .clip-card:hover {
+    border-color: rgba(255, 70, 85, 0.35);
+    background: rgba(255, 70, 85, 0.04);
+    transform: translateX(2px);
+  }
+
+  /* Map zone hover */
+  .map-zone {
+    transition: all 0.12s ease;
+    cursor: pointer;
+  }
+  .map-zone:hover {
+    opacity: 0.85;
+  }
+  .map-zone.selected {
+    filter: drop-shadow(0 0 6px rgba(255, 70, 85, 0.7));
+  }
+
+  /* Monospace data display */
+  .data-mono {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Rajdhani display font */
+  .font-display {
+    font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Filter pill */
+  .filter-pill {
+    transition: all 0.12s ease;
+    border: 1px solid var(--vct-border);
+  }
+  .filter-pill:hover {
+    border-color: rgba(255, 70, 85, 0.4);
+  }
+  .filter-pill.active {
+    background: rgba(255, 70, 85, 0.15);
+    border-color: rgba(255, 70, 85, 0.6);
+    color: #FF4655;
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 70, 85, 0.7);
+  }
+
+  /* Stat badge */
+  .stat-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Win/Loss badge */
+  .badge-win {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #10B981;
+  }
+  .badge-loss {
+    background: rgba(255, 70, 85, 0.15);
+    border: 1px solid rgba(255, 70, 85, 0.3);
+    color: #FF4655;
+  }
+
+  /* Ability slot badge */
+  .slot-ult {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #F59E0B;
+  }
+  .slot-e {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: #60A5FA;
+  }
+  .slot-q {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    color: #A78BFA;
+  }
+  .slot-c {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Animated entrance */
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lockOn {
+    0% { opacity: 0.3; stroke-dashoffset: 100; }
+    100% { opacity: 1; stroke-dashoffset: 0; }
+  }
+
+  .animate-slide-in {
+    animation: slideInRight 0.2s ease forwards;
+  }
+  .animate-fade-up {
+    animation: fadeInUp 0.2s ease forwards;
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    opacity: 0;
+    animation: fadeInUp 0.2s ease forwards;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 30ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 60ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 90ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 120ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 150ms; }
+  .stagger-children > *:nth-child(7) { animation-delay: 180ms; }
+  .stagger-children > *:nth-child(8) { animation-delay: 210ms; }
+  .stagger-children > *:nth-child(9) { animation-delay: 240ms; }
+  .stagger-children > *:nth-child(10) { animation-delay: 270ms; }
+}

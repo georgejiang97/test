@@ -1,0 +1,20 @@
+CREATE TABLE `clipSubmissions` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int NOT NULL,
+	`playerName` varchar(255) NOT NULL,
+	`teamName` varchar(255) NOT NULL,
+	`agentName` varchar(255) NOT NULL,
+	`abilityName` varchar(255) NOT NULL,
+	`mapName` varchar(255) NOT NULL,
+	`roundNumber` int NOT NULL,
+	`side` enum('ATK','DEF') NOT NULL,
+	`outcome` enum('WIN','LOSS') NOT NULL,
+	`clipUrl` text NOT NULL,
+	`matchInfo` varchar(500),
+	`description` text,
+	`status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+	`rejectionReason` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `clipSubmissions_id` PRIMARY KEY(`id`)
+);
